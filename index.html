@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THAR AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080f20;
+color:white;
+}
+header{
+background:#111e35;
+padding:25px;
+text-align:center;
+}
+.logo{
+font-size:36px;
+font-weight:bold;
+color:#35c9ff;
+}
+header p{color:#aaa}
+main{
+max-width:650px;
+margin:25px auto;
+padding:15px;
+}
+h1{
+color:#35c9ff;
+text-align:center;
+}
+#chat{
+height:400px;
+overflow-y:auto;
+background:#111e35;
+padding:15px;
+border-radius:15px;
+}
+.msg{
+padding:13px;
+margin:10px 0;
+border-radius:12px;
+}
+.bot{background:#263957}
+.user{
+background:#075985;
+text-align:right;
+}
+.input-area{
+display:flex;
+gap:8px;
+margin-top:15px;
+}
+input{
+flex:1;
+min-width:0;
+padding:14px;
+border-radius:10px;
+border:1px solid #35c9ff;
+background:#17243d;
+color:white;
+font-size:16px;
+}
+button{
+background:#079bd4;
+color:white;
+border:0;
+padding:14px;
+border-radius:10px;
+font-weight:bold;
+}
+footer{
+text-align:center;
+padding:25px;
+color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌵 THAR AI</div>
+<p>Your Smart AI Assistant</p>
+</header>
+
+<main>
+<h1>Welcome to THAR AI</h1>
+<p style="text-align:center">
+Sindhi | Urdu | English
+</p>
+
+<div id="chat">
+<div class="msg bot">
+السلام عليڪم! THAR AI ۾ ڀليڪار.
+مان اوهان جي ڪهڙي مدد ڪري سگهان ٿو؟
+</div>
+</div>
+
+<div class="input-area">
+<input id="question"
+placeholder="پنهنجو سوال لکو...">
+<button onclick="sendMessage()">Send</button>
+</div>
+</main>
+
+<footer>
+© 2026 THAR AI | Made with ❤️ in Thar
+</footer>
+
+<script>
+function sendMessage(){
+let input=document.getElementById("question");
+let chat=document.getElementById("chat");
+let q=input.value.trim();
+
+if(!q)return;
+
+let user=document.createElement("div");
+user.className="msg user";
+user.textContent=q;
+chat.appendChild(user);
+
+let bot=document.createElement("div");
+bot.className="msg bot";
+bot.textContent="مهرباني! اوهان جو سوال ملي ويو آهي. حقيقي AI جوابن لاءِ API ڳنڍڻ ضروري آهي.";
+chat.appendChild(bot);
+
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
